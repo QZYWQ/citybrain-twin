@@ -3,7 +3,7 @@
 
 基于 Three.js 与公开地理数据构建的广州珠江两岸 3D 城市场景，包含地表建筑、示范街区、室内楼层与地下管网。
 
-[1080p 实录视频（28 秒）](https://github.com/QZYWQ/citybrain-twin/releases/tag/v1.0.0-showcase) · [画面预览](#画面预览) · [本地运行](#本地运行) · [数据与许可](#数据与许可)
+[1080p 实录视频（35 秒）](https://github.com/QZYWQ/citybrain-twin/releases/tag/v1.0.0-showcase) · [画面预览](#画面预览) · [本地运行](#本地运行) · [数据与许可](#数据与许可)
 
 <img src="docs/showcase/reel-hero.gif" width="100%" alt="珠江日间天际线、夜景烟花、猎德街巷、二沙岛花境和地下管网实机混剪">
 
@@ -46,7 +46,7 @@
 </tr>
 </table>
 
-[查看 / 下载 1080p 实录原片（28 秒 · 30 fps，Release v1.0.0-showcase）](https://github.com/QZYWQ/citybrain-twin/releases/tag/v1.0.0-showcase) · [直接下载 MP4](https://github.com/QZYWQ/citybrain-twin/releases/download/v1.0.0-showcase/citybrain-showcase-1080p.mp4)
+[查看 / 下载 1080p 实录原片（35 秒 · 30 fps，Release v1.0.0-showcase）](https://github.com/QZYWQ/citybrain-twin/releases/tag/v1.0.0-showcase) · [直接下载 MP4](https://github.com/QZYWQ/citybrain-twin/releases/download/v1.0.0-showcase/citybrain-showcase-1080p.mp4)
 
 <details><summary>展开高清静态截图（6 张）</summary>
 
