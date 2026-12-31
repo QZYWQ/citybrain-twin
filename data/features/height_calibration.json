@@ -1,0 +1,1 @@
+{"n_validation":1438,"method":"5-fold spatially grouped cross-validation","mae_m":18.1,"median_abs_err_m":8.1,"spearman":0.743,"by_band":{"6-30m":{"n":845,"mae_m":8.4},"30-60m":{"n":140,"mae_m":17.6},"60-120m":{"n":353,"mae_m":27.7},"120-700m":{"n":100,"mae_m":66.8}},"baseline_raw_cnbh_mae_m":29.3}

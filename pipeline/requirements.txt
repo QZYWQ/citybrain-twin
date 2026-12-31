@@ -1,0 +1,12 @@
+numpy==2.5.4
+scipy==1.18.1
+shapely==2.2.0
+pyproj==3.8.0
+rasterio==1.5.2
+geopandas==1.2.0
+pyogrio==0.13.0
+duckdb==2.0.0
+osmium==4.3.2
+pillow==13.0.0
+scikit-learn==1.9.1
+mapbox-earcut==2.1.0

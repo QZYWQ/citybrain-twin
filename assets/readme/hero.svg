@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 356" width="1200" height="356" role="img" aria-labelledby="title desc">
+  <title id="title">CityBrain Twin · 广州城市数字孪生</title>
+  <desc id="desc">广州塔的双曲线钢架与珠江新城双塔隔江相望。桥面下方的两条线路连接地下管网节点。</desc>
+  <defs>
+    <pattern id="floors" width="8" height="9" patternUnits="userSpaceOnUse"><path d="M0 2H8" stroke="#59DFCC" opacity=".5"/></pattern>
+    <pattern id="lattice" width="15" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L15 26M15 0L0 26" fill="none" stroke="#FFB36C" stroke-width="1.3"/></pattern>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#59DFCC" stop-opacity=".16"/><stop offset="1" stop-color="#59DFCC" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="356" fill="#081F32"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="54" y="76" fill="#59DFCC" font-size="22" letter-spacing="4">GUANGZHOU  /  珠江</text>
+    <text x="50" y="160" fill="#F3FAF7" font-size="75" font-weight="700" letter-spacing="-3">CityBrain Twin</text>
+    <text x="54" y="212" fill="#F3FAF7" font-size="30" letter-spacing="3">广州 · 地上地下一体数字孪生</text>
+  </g>
+  <path fill="#8BB5C7" opacity=".22" d="M502 255v-14h48v-26h21v-19h22v28h19v-53h24v62h29v-36h43v25h18v-48h18v32h13v-67h26v112h33v-90h26v43h20v-77h20v42h53v24h45v-44h22v39h42v-86h28v79h16v-37h30v64h15v-32h22v-60h30v140Z"/>
+  <g stroke="#59DFCC" stroke-width="2" fill="#081F32">
+    <path d="M840 254l4-160q17-10 34 0l4 160M918 254V77l9-8V53h28v16l9 8v177"/>
+    <path fill="url(#floors)" d="M840 254l4-160q17-10 34 0l4 160M918 254V77l9-8V53h28v16l9 8v177"/>
+    <path fill="none" d="M852 254l3-164m12 0 3 164m58-184v184m26 0V70"/>
+    <path d="M981 254v-66l15-9 14 9v66m6 0V130l20-8v132m12 0v-46h34v46m-309 0v-51l31-11v62"/>
+  </g>
+  <g fill="url(#lattice)" stroke="#FFB36C" stroke-width="2">
+    <path d="M639 254Q691 145 656 82l38-7Q661 147 710 254Z"/>
+    <path fill="none" d="M653 254Q690 145 665 80m31 174Q660 147 685 77m-10 0V22m-5 52V50h10v24M660 90l30-6m-27 13 24-6m-21 13 18-5"/>
+  </g>
+  <g stroke="#F3FAF7" fill="none" stroke-width="2">
+    <path d="M0 255h1200M351 254Q498 214 589 254M375 248l172 6M735 252l22-30v30l24-36v36l24-40v40l24-36v36"/>
+    <path d="M970 243h230m-120 11q-12-70 24-100 34 32 21 100m-38 0q-9-57 17-89 25 34 14 89"/>
+    <path stroke-width="1" d="M1104 157l-125 86m125-80-104 80m104-76-81 76m81-72-59 72m59-86 96 64m-96-57 96 76m-96-70 74 73m-74-66 52 66"/>
+  </g>
+  <path fill="url(#water)" d="M0 256h1200v68H0z"/>
+  <g fill="none" stroke-width="2">
+    <path stroke="#59DFCC" opacity=".65" d="M340 267h213m-89 8h125m246-9h158m15 0h60m-178 8h86m39 1h103m-172 8h24m59 3h42m-52 8h24m65-25h140"/>
+    <path stroke="#FFB36C" d="M624 262h98m-79 6h73m-90 6h59m-32 7h52m-43 7h21m-14 7h24"/>
+    <path stroke="#59DFCC" d="M0 290h180l30 30h366l17-17h149l15 15h443"/>
+    <path stroke="#FFB36C" d="M0 309h116l27 27h366l12-12h164l12 12h503"/>
+    <g fill="#081F32" stroke="#59DFCC"><circle cx="180" cy="290" r="6"/><circle cx="365" cy="320" r="6"/><circle cx="593" cy="303" r="6"/><circle cx="878" cy="318" r="6"/><circle cx="1104" cy="318" r="6"/></g>
+    <g fill="#081F32" stroke="#FFB36C"><circle cx="116" cy="309" r="5"/><circle cx="509" cy="336" r="5"/><circle cx="697" cy="336" r="5"/><circle cx="1011" cy="336" r="5"/></g>
+  </g>
+</svg>

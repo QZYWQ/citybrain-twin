@@ -1,0 +1,1 @@
+{"cell": 8.0, "nx": 901, "ny": 807, "x0": -3600.0, "y0": -3224.0, "heightScale": 0.01, "count": 21526, "verts": 105985, "offsets": {"start": 2181324, "gh": 2267432, "id": 2439640, "xy": 2525744}, "maxRoof": 609.4, "note": "Ground height from the shared ground model; walkable = crop minus water (OSM)."}

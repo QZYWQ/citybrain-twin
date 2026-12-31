@@ -1,0 +1,150 @@
+{
+  "file": "protagonist-game-v1.glb",
+  "bytes": 3691984,
+  "sha256": "59ca5f720f215a307a945f8a9c35f5e36ccd184a6b27d7dc7e9d9d9d679fc04b",
+  "source": "data-raw/models/rocketbox/SM_Character_Ped_CasualFemale.glb",
+  "sourceSha256": "46a5ac0accc18f2bd09ecddd1ee5a485f0b0c9f8f4b1cf815f03ec430f78d524",
+  "upstream": "https://github.com/microsoft/Microsoft-Rocketbox/ Adults/Female_Adult_17",
+  "geometry": "MIT, Microsoft 2020. See Rocketbox-LICENSE.md. Subdivision, decimation, new Humanoid bind axes, shoe weights and dielectric PBR.",
+  "motion": "Retargeted from Quaternius Universal Animation Library (UAL1 Standard, CC0 1.0): {'Idle': 'Idle_Loop', 'Walk': 'Walk_Loop', 'Run': 'Jog_Fwd_Loop'}. scripts/blender/retarget_ual1_protagonist.py",
+  "motionSource": {
+    "library": "Quaternius Universal Animation Library (UAL1 Standard)",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "authorUrl": "https://quaternius.itch.io/universal-animation-library",
+    "mirrorUrl": "https://github.com/J-Ponzo/gltf-universal-animation-library/tree/main/glTF",
+    "clips": {
+      "Idle": "Idle_Loop",
+      "Walk": "Walk_Loop",
+      "Run": "Jog_Fwd_Loop"
+    },
+    "packedGlbSha256": "395915b9fd37fe89dccdcc6144fd7fe74f7546b27148f98fc439c032d26ace95",
+    "upstreamGltfSha256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+    "upstreamBinSha256": "6e65377d81558333c4093dbb144a48fd19019343d82b1a3a7992a98ec0e0543c"
+  },
+  "axes": "metres, +Y up, +Z forward",
+  "texturesWebP": {
+    "f006_body_normal": [
+      2048,
+      2048
+    ],
+    "f006_body_color": [
+      2048,
+      2048
+    ],
+    "f006_body_specular": [
+      1024,
+      1024
+    ],
+    "f006_head_normal": [
+      2048,
+      2048
+    ],
+    "f006_head_color": [
+      2048,
+      2048
+    ],
+    "f006_head_specular": [
+      1024,
+      1024
+    ],
+    "f006_opacity_color": [
+      1024,
+      1024
+    ]
+  },
+  "triangles": 21498,
+  "profile": {
+    "id": "protagonist-game-v1",
+    "exteriorRadius": 0.72,
+    "standingRadius": 0.35,
+    "feet": [
+      "LeftFoot",
+      "RightFoot"
+    ],
+    "legs": [
+      {
+        "bones": [
+          "LeftUpLeg",
+          "LeftLeg",
+          "LeftFoot"
+        ],
+        "heel": [
+          -0.0016135424375534058,
+          -0.09078465402126312,
+          -0.052448004484176636
+        ],
+        "toe": [
+          0.044134221971035004,
+          -0.0910683274269104,
+          0.17841029167175293
+        ]
+      },
+      {
+        "bones": [
+          "RightUpLeg",
+          "RightLeg",
+          "RightFoot"
+        ],
+        "heel": [
+          0.0018142089247703552,
+          -0.09069284051656723,
+          -0.052461497485637665
+        ],
+        "toe": [
+          -0.0458441898226738,
+          -0.09145764261484146,
+          0.17808780074119568
+        ]
+      }
+    ],
+    "locomotion": {
+      "walkStride": 1.2888145446777344,
+      "runStride": 2.2851913356781006,
+      "support": {
+        "Walk": [
+          [
+            0.5,
+            0.5956,
+            0.959,
+            1.1375
+          ],
+          [
+            0.0,
+            0.0956,
+            0.459,
+            0.6375
+          ]
+        ],
+        "Run": [
+          [
+            0.5,
+            0.5275,
+            0.632,
+            0.6833
+          ],
+          [
+            0.0,
+            0.0275,
+            0.132,
+            0.1833
+          ]
+        ]
+      }
+    }
+  },
+  "durationSeconds": {
+    "Idle": 2.5,
+    "Walk": 1.3333333333333333,
+    "Run": 0.9166666666666666
+  },
+  "metresPerSecond": {
+    "Idle": 0.0,
+    "Walk": 0.9666,
+    "Run": 2.4929
+  },
+  "supportOrder": "Left, Right. Normalized touchdown, flat, push, release.",
+  "tools": [
+    "Blender 5.1.2",
+    "gltf-transform 4.5.1"
+  ]
+}

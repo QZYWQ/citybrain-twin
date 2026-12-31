@@ -1,0 +1,1 @@
+{"stride":5,"ranges":{"lamp":[0,9248],"hedge":[9248,13148],"bin":[22396,5345],"bench":[27741,967],"busstop":[28708,447],"bike":[29155,5431],"subway":[34586,83],"parked":[34669,4870],"cover":[39539,9922]},"note":"Placed by rule along real roads. Bus stops and subway entrances are from OSM."}

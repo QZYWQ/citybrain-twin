@@ -1,0 +1,30 @@
+{
+ "source": "business-man/business-man.glb",
+ "vertices": 13348,
+ "width": 2048,
+ "rowsPerFrame": 7,
+ "frames": 32,
+ "clips": {
+  "walk": {
+   "start": 0,
+   "frames": 20,
+   "duration": 1.3333
+  },
+  "idle": {
+   "start": 20,
+   "frames": 12,
+   "duration": 1.6667
+  }
+ },
+ "metresPerCycle": 1.588,
+ "height": 1.75,
+ "indices": 19938,
+ "indexType": "uint16",
+ "bytes": {
+  "index": 39876,
+  "colour": 53392,
+  "positions": 3670016,
+  "normals": 1835008,
+  "indexPad": 0
+ }
+}

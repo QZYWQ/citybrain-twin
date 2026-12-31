@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cesium 互通检查</title>
+<style>
+  /* Everything the bare widget needs is here, so the page doesn't depend on a second CDN file loading. */
+  .cesium-widget, .cesium-widget canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+  .cesium-widget-credits { position: fixed; right: 8px; bottom: 6px; font-size: 11px; color: #a9b6bd; }
+  .cesium-credit-lightbox-overlay { display: none; }
+  html, body, #view { margin: 0; height: 100%; background: #05080c; color: #eef3f5; font: 13px/1.5 "Noto Sans CJK SC", "PingFang SC", system-ui, sans-serif; }
+  #report { position: fixed; left: 14px; top: 14px; width: 390px; max-width: calc(100vw - 28px); padding: 10px 14px; background: rgba(9, 14, 19, .86); border-radius: 3px; }
+  #report h1 { margin: 0 0 6px; font-size: 14px; font-weight: 500; }
+  #report table { width: 100%; border-collapse: collapse; }
+  #report td { padding: 2px 0; vertical-align: top; }
+  #report td:last-child { text-align: right; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  .ok { color: #8fe86a; } .bad { color: #ff6b5e; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="report"><h1>第二引擎互通检查（CesiumJS）</h1><table id="rows"></table></div>
+<script>window.CESIUM_BASE_URL = 'cesium/'</script>
+<script src="cesium/Cesium.js"></script>
+<script>
+// Opens the same OGC 3D Tiles the twin renders, in an engine that shares none of its code, and measures where they land
+// (ADR-0001). Needs only tilesets and geometry, so it has no Ion token and no basemap, and works with no network.
+const ORIGIN = [113.315, 23.111]
+const TOWERS = [
+  // Known height to the top from the data's tagged value; lon/lat from the Scene Frame.
+  { name: '周大福金融中心', lon: null, lat: null, sceneX: 574.3, sceneY: 1015.4, expect: 530 },
+  { name: '广州国际金融中心', lon: null, lat: null, sceneX: 293.4, sceneY: 1024.5, expect: 440 },
+]
+const report = window.__check = { tilesets: {}, towers: [], errors: [], done: false }
+const rows = document.getElementById('rows')
+function row (label, value, ok) {
+  const tr = document.createElement('tr')
+  const cls = ok === undefined ? '' : ok ? 'ok' : 'bad'
+  tr.innerHTML = `<td>${label}</td><td class="${cls}">${value}</td>`
+  rows.append(tr)
+}
+// The inverse of the Scene Frame's transverse Mercator, close enough to aim at a tower: under 0.5 m at the District edge.
+function sceneToLonLat (x, y) {
+  const R = 6378137
+  const lat0 = ORIGIN[1] * Math.PI / 180
+  const lat = lat0 + y / R
+  const lon = ORIGIN[0] * Math.PI / 180 + x / (R * Math.cos(lat))
+  return [lon * 180 / Math.PI, lat * 180 / Math.PI]
+}
+async function run () {
+  const viewer = new Cesium.CesiumWidget('view', { baseLayer: false, skyBox: false })
+  viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#1c2228')
+  viewer.scene.globe.show = true
+  report.cesium = Cesium.VERSION
+  window.__viewer = viewer
+  for (const [key, url] of [['buildings', 'data/tiles/buildings/tileset.json'], ['utilities', 'data/tiles/utilities/tileset.json']]) {
+    const t = await Cesium.Cesium3DTileset.fromUrl(url, { maximumScreenSpaceError: 8 })
+    viewer.scene.primitives.add(t)
+    t.tileFailed.addEventListener(e => report.errors.push(`${key}: ${e.url} ${e.message}`))
+    const c = Cesium.Cartographic.fromCartesian(t.boundingSphere.center)
+    const lon = Cesium.Math.toDegrees(c.longitude); const lat = Cesium.Math.toDegrees(c.latitude)
+    report.tilesets[key] = { version: t.asset.version, lon: +lon.toFixed(4), lat: +lat.toFixed(4), radiusM: Math.round(t.boundingSphere.radius), metadataClass: !!t.schema || !!t.metadataExtension }
+    const near = Math.abs(lon - ORIGIN[0]) < 0.05 && Math.abs(lat - ORIGIN[1]) < 0.05
+    row(key === 'buildings' ? '建筑 tileset' : '管网 tileset', `3D Tiles ${t.asset.version} · ${lon.toFixed(3)}, ${lat.toFixed(3)}`, near)
+    report[key + 'Ref'] = t
+  }
+  viewer.camera.setView({ destination: Cesium.Cartesian3.fromDegrees(113.3065, 23.0985, 900), orientation: { heading: Cesium.Math.toRadians(32), pitch: Cesium.Math.toRadians(-20), roll: 0 } })
+  const b = report.buildingsRef
+  await new Promise(resolve => {
+    const off = b.allTilesLoaded.addEventListener(() => { off(); resolve() })
+    setTimeout(resolve, 150000)
+  })
+  delete report.buildingsRef; delete report.utilitiesRef
+  report.tilesLoaded = true
+  const scene = viewer.scene
+  for (const t of TOWERS) {
+    const [lon, lat] = sceneToLonLat(t.sceneX, t.sceneY)
+    const carto = Cesium.Cartographic.fromDegrees(lon, lat)
+    let h = null
+    try {
+      const [res] = await scene.sampleHeightMostDetailed([carto])
+      h = res.height
+    } catch (e) { report.errors.push(`${t.name}: ${e.message}`) }
+    const ok = h != null && Math.abs(h - t.expect) < t.expect * 0.1
+    report.towers.push({ name: t.name, lon: +lon.toFixed(5), lat: +lat.toFixed(5), sampledM: h == null ? null : +h.toFixed(1), expectedM: t.expect, ok })
+    row(t.name, `${h == null ? '无结果' : h.toFixed(1) + ' m'} / 标注 ${t.expect} m`, ok)
+  }
+  row('错误', String(report.errors.length), report.errors.length === 0)
+  report.done = true
+}
+run().catch(e => { report.errors.push(String(e)); report.done = true; row('失败', String(e).slice(0, 80), false) })
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 144" width="1200" height="144">
+  <title>164 秒六幕导览</title>
+  <desc>各幕开始时间依次为 0 秒、16 秒、58 秒、84 秒、116 秒、138 秒。</desc>
+  <rect width="1200" height="144" fill="#081F32"/>
+  <path d="M0 70H505L520 85H680L695 70H908L938 100H1200" stroke="#59DFCC" stroke-width="3" fill="none"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="27" text-anchor="middle" fill="#F3FAF7">
+    <text x="100" y="48">天际线</text><text x="300" y="48">烟火街</text><text x="500" y="48">规划分析</text><text x="700" y="48">室内监控</text><text x="900" y="48">夜景烟花</text><text x="1100" y="48">地下管网</text>
+    <g fill="#FFB36C" font-size="22" font-family="monospace">
+      <text x="100" y="114">00:00</text><text x="300" y="114">00:16</text><text x="500" y="114">00:58</text><text x="700" y="114">01:24</text><text x="900" y="114">01:56</text><text x="1100" y="79">02:18</text>
+    </g>
+  </g>
+  <g fill="#081F32" stroke="#59DFCC" stroke-width="4">
+    <circle cx="100" cy="70" r="7"/><circle cx="300" cy="70" r="7"/><circle cx="500" cy="70" r="7"/><circle cx="700" cy="70" r="7"/><circle cx="900" cy="70" r="7"/><circle cx="1100" cy="100" r="7"/>
+  </g>
+</svg>

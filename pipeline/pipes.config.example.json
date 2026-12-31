@@ -1,0 +1,38 @@
+{
+  "_comment": "Copy to pipes.config.json and edit. Paths are relative to the project root. Each source is one export file.",
+  "note": "校园管网实测导出，范围与精度以数据提供方为准。",
+  "snap_m": 0.05,
+  "sources": [
+    {
+      "path": "campus/给水管线.shp",
+      "encoding": "GBK",
+      "layer": "water",
+      "crs": "EPSG:4547",
+      "helmert": { "dx": 0, "dy": 0, "theta_deg": 0, "scale": 1 },
+      "dn_scale": 1,
+      "z_ref": "center",
+      "z_offset_m": 0,
+      "fields": { "dn": "管径", "material": "材质", "year": "建设年代", "depth0": "起点埋深", "depth1": "终点埋深", "road": "所在道路" },
+      "defaults": { "condition": "未知" }
+    },
+    {
+      "path": "campus/排水管线.gdb",
+      "layer_name": "PS_LINE",
+      "layer_map": { "雨水": "storm", "污水": "sewage" },
+      "crs": "+proj=tmerc +lat_0=0 +lon_0=113.25 +k=1 +x_0=500000 +y_0=0 +ellps=GRS80 +units=m +no_defs",
+      "z_ref": "invert",
+      "fields": { "layer": "管类", "dn": "管径", "material": "材质", "z0": "起点管底高程", "z1": "终点管底高程" },
+      "defaults": { "material": "未知", "year": 0 }
+    }
+  ],
+  "points": [
+    {
+      "path": "campus/管点.shp",
+      "encoding": "GBK",
+      "crs": "EPSG:4547",
+      "layer_map": { "给水": "water", "雨水": "storm", "污水": "sewage", "燃气": "gas" },
+      "kind_map": { "阀门": "valve", "检查井": "manhole", "消火栓": "hydrant", "出水口": "outfall", "水源": "source" },
+      "fields": { "layer": "管类", "kind": "点类型" }
+    }
+  ]
+}
