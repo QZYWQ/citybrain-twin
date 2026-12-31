@@ -106,7 +106,7 @@ for (const [name, m] of Object.entries(result)) {
 // Walk must not high-step like climbing stairs, and must not drop pelvis vs Idle (no start-crouch)
 assert.ok(result.Walk.fwdSoleLiftMm < 150, `Walk forward sole lift too high: ${result.Walk.fwdSoleLiftMm} mm`)
 assert.ok(result.Walk.pelvisMeanMm >= result.Idle.pelvisMeanMm - 25, 'Walk pelvis drops too far below Idle (start crouch)')
-// Run (Jog_Fwd_Loop) must stay upright and athletic without air-chair crouch
+// Run must stay upright and athletic without air-chair crouch
 assert.ok(result.Run.pelvisMeanMm >= result.Idle.pelvisMeanMm - 60, 'Run pelvis drops too low (air-chair crouch)')
 const runEffectiveCadence = 120 * 3.4 / profile.locomotion.runStride
 assert.ok(runEffectiveCadence >= 155 && runEffectiveCadence <= 190, `Run effective cadence at 3.4 m/s: ${runEffectiveCadence}`)

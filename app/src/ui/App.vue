@@ -788,7 +788,7 @@ onBeforeUnmount(() => { removeEventListener('resize', onResize); unFrame?.() })
   <!-- CC BY 3.0 asks for this wherever the bus is shown (data/vehicles/bus/SOURCE.md, ADR-0026): outside the HUD, so hiding the
        interface (H) for a clean recording doesn't hide it, and on its own line, since a third line of the sources lifted the
        footer into the Roam dock. -->
-  <small v-if="store.ready" class="credit">主角 Microsoft Rocketbox MIT · 动作/近景人车 Quaternius CC0 · Bus by Poly by Google, CC BY 3.0, via Poly Pizza，已改编（加长加高、改车身材质、加车灯）</small>
+  <small v-if="store.ready" class="credit">主角 Microsoft Rocketbox MIT · 动作 CMU Mocap (NSF EIA-0196217) · 近景人车 Quaternius CC0 · Bus by Poly by Google, CC BY 3.0, via Poly Pizza，已改编（加长加高、改车身材质、加车灯）</small>
 
   <div v-if="store.tour.caption" :key="store.tour.caption" class="caption" :class="{ big: store.tour.big, top: store.tour.top }">
     <h2>{{ store.tour.caption }}</h2>

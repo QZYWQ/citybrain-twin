@@ -244,7 +244,7 @@ small { font-size: .78em; color: var(--ink-3); }
 .tour-launch { white-space: nowrap; }
 .play .btn { white-space: nowrap; }
 .sample-provenance { position: fixed; left: 14px; bottom: 14px; padding: 4px 8px; color: var(--ink-2); background: var(--panel); border-radius: var(--r); font-size: 11px; pointer-events: none; }
-.credit { position: fixed; right: 14px; bottom: 9px; max-width: 330px; font-size: 10.5px; color: var(--ink-2); text-align: right; padding: 3px 8px; background: var(--panel); border-radius: var(--r); pointer-events: none; }
+.credit { position: fixed; right: 14px; bottom: 9px; max-width: 380px; font-size: 10.5px; color: var(--ink-2); text-align: right; padding: 3px 8px; background: var(--panel); border-radius: var(--r); pointer-events: none; }
 .fps { font-family: var(--font-num); font-size: 10.5px; white-space: nowrap; color: var(--ink-2); padding: 3px 7px; background: var(--panel); border-radius: var(--r); }
 
 /* ---- Roam */
