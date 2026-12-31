@@ -32,7 +32,7 @@ export const OUTDOOR_RADIUS_SCOPE = Object.freeze({
 const STAND = 0.35
 const WALK = 1.4                 // m/s
 const RUN = 4.0
-// Third-person locomotion cruises at the authored cadence.
+// Third-person cruise speeds. The distance clock adapts cadence to clip stride.
 const GAIT_WALK = 1.5
 const GAIT_RUN = 3.4
 const LOOK = 0.0042              // radians per pixel dragged
@@ -49,8 +49,8 @@ const BOOM_OUT = 2.5             // m/s it eases back out; it comes in at once
 const TOO_CLOSE = 0.8            // m: nearer than this the camera would be inside the body, so the body isn't drawn
 const CEILING = 2.2              // m above an indoor floor the camera stays under, the lowest ceiling being the lift's 2.4
 const TURN = 10                  // rad/s the body turns toward where it's going
-const ACCELERATION = 9          // m/s²
-const BRAKE = 12                // m/s²
+const ACCELERATION = 6.5          // m/s²
+const BRAKE = 8.5                // m/s²
 const TURN_BRAKE = 19           // m/s² when changing direction
 const STEP_TURN = 5.5           // rad/s, buys time for an alternating support step
 const angleDelta = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b))

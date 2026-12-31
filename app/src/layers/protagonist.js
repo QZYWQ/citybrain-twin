@@ -85,6 +85,7 @@ export class Protagonist {
     })
     if (!this.meshes.length) throw new Error(`Missing skinned protagonist geometry: ${url}`)
     this.mesh = this.meshes.at(-1)
+    this.soleSamples = collectSoles(this.model)
     this.mixer = new AnimationMixer(this.model)
     this.actions = Object.fromEntries(clips.map(c => [c.name, this.mixer.clipAction(c)]))
     this.placement = profile?.legs ? new PlayerFeet(this.model, profile.legs) : null
@@ -119,6 +120,7 @@ export class Protagonist {
     this.group.visible = !!b
     if (b && !f.dt && this.gait) return
     this.placement?.restore()
+    if (this.soleSamples) this.model.position.y = 0
     if (!b) {
       if (this.gait) this.mixer.stopAllAction()
       this.gait = null; this.feet = null
@@ -142,6 +144,21 @@ export class Protagonist {
       this.chest.rotateZ(this.bank)
     }
     this.group.updateMatrixWorld(true)
+    // Quaternion blending shortens the apparent stride and can push a
+    // shoe below both input poses. Correct only penetration, never flight.
+    if (this.soleSamples && ((this.engagement > 0 && this.engagement < 1) ||
+      (this.running > 0 && this.running < 1))) {
+      let lift = 0
+      const point = new Vector3()
+      for (const [mesh, i] of this.soleSamples) {
+        mesh.getVertexPosition(i, point).applyMatrix4(mesh.matrixWorld)
+        lift = Math.max(lift, this.feet - point.y)
+      }
+      if (lift > 0) {
+        this.model.position.y = lift + .0001
+        this.model.updateMatrixWorld(true)
+      }
+    }
     if (b.onStreet && b.gait !== 'Idle') {
       this.placement?.update(b, f.dt, (x, z) => this._footFloor(b, x, z), this.feet)
     }
@@ -179,12 +196,23 @@ export class Protagonist {
     // clips share touchdown phase and the interpolated stride length.
     const stride = MathUtils.lerp(this.natural.Walk * Walk.getClip().duration,
       this.natural.Run * Run.getClip().duration, this.running)
-    this.phase = this.engagement ? wrapPhase(this.phase + dt * speed / stride) : 0
+    // Start from mid-support when leaving a planted idle. During the fade
+    // only part of the authored stride is visible, so compensate for
+    // shorter steps, bounded to avoid a cadence spike on the first frame.
+    const distance = dt * speed
+    this.phase = this.engagement
+      ? wrapPhase(this.phase + distance / (stride * Math.max(.6, this.engagement)))
+      : .24
     let walk = this.phase; let sprint = this.phase
     const support = this.profile?.locomotion?.support
     if (support && this.running > 0 && this.running < 1) {
       const half = events => wrapPhase(events[0][0] - events[1][0])
-      const master = [[MathUtils.lerp(half(support.Walk), half(support.Run), this.running)], [0]]
+      // The recording can begin on either foot. A fixed right origin
+      // would jump half a cycle on entering/leaving a left-first mix.
+      const right = support.Walk[1][0]
+      const delta = wrapPhase(support.Run[1][0] - right + .5) - .5
+      const start = wrapPhase(right + delta * this.running)
+      const master = [[wrapPhase(start + MathUtils.lerp(half(support.Walk), half(support.Run), this.running))], [start]]
       walk = alignedRunPhase(this.phase, master, support.Walk)
       sprint = alignedRunPhase(this.phase, master, support.Run)
     }
@@ -226,4 +254,20 @@ function contactShadow () {
   g.fillStyle = r; g.fillRect(0, 0, 128, 128)
   const m = new Mesh(new CircleGeometry(1, 24).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: 0x000000, map: new CanvasTexture(c), transparent: true, depthWrite: false }))
   return m
+}
+
+// Cache the bind-pose outsole indices once. The toe can bend independently
+// of the ankle, so a rigid heel-to-tip segment is insufficient here.
+export function collectSoles (model) {
+  const samples = []
+  const point = new Vector3()
+  model.updateMatrixWorld(true)
+  model.traverse(mesh => {
+    if (!mesh.isSkinnedMesh) return
+    for (let i = 0; i < mesh.geometry.attributes.position.count; i++) {
+      mesh.getVertexPosition(i, point).applyMatrix4(mesh.matrixWorld)
+      if (point.y < .055) samples.push([mesh, i])
+    }
+  })
+  return samples
 }

@@ -10,11 +10,11 @@ import numpy as np
 from mathutils import Vector as V, Quaternion as Q, Matrix
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / 'data-raw/models/rocketbox/SM_Character_Ped_CasualFemale.glb'
+SRC = ROOT / 'design-motion-library/02-characters/export/glb/SM_Character_Ped_CasualFemale.glb'
 SIDES = ('Left', 'Right')
 
 
-def prepare(path):
+def prepare(path, *, articulated=False):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(SRC))
     rig = next(x for x in bpy.context.scene.objects if x.type == 'ARMATURE')
@@ -40,6 +40,12 @@ def prepare(path):
     for side in SIDES:
         bones[side+'UpLeg'].parent = bones['Hips']
         bones[side+'Shoulder'].parent = bones['Spine2']
+        if articulated:
+            foot = bones[side+'Foot']
+            toe = bones.new(side+'Toe0')
+            toe.parent = foot
+            toe.head = foot.head + V((.022 if side=='Left' else -.022, -.108, -.075))
+            toe.tail = toe.head + V((0,0,.05))
     for b in bones:
         b.tail = b.head + V((0,0,.05))
         b.roll = 0
@@ -69,7 +75,17 @@ def prepare(path):
         if p.z < .09:
             for g in list(v.groups):
                 mesh.vertex_groups[g.group].remove([v.index])
-            mesh.vertex_groups[('Left' if p.x>0 else 'Right')+'Foot'].add([v.index],1,'REPLACE')
+            side = 'Left' if p.x>0 else 'Right'
+            weight = 0
+            if articulated:
+                name = side+'Toe0'
+                group = mesh.vertex_groups.get(name) or mesh.vertex_groups.new(name=name)
+                dz = -p.y + rig.data.bones[name].head_local.y
+                weight = max(0, min(1, .5 + dz/.045))
+                if weight:
+                    group.add([v.index],weight,'REPLACE')
+            if weight < 1:
+                mesh.vertex_groups[side+'Foot'].add([v.index],1-weight,'REPLACE')
     for m in mesh.data.materials:
         tree = m.node_tree
         bsdf = next(n for n in tree.nodes if n.type=='BSDF_PRINCIPLED')

@@ -13,7 +13,7 @@
 
 ## 人物、车辆与材质
 
-- [主角](protagonist/SOURCE.md) 采用 Microsoft Rocketbox 的 Female_Adult_17（MIT）和 Quaternius UAL1 Standard（CC0 1.0）。
+- [主角](protagonist/SOURCE.md) 网格采用 [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) 的 `Adults/Female_Adult_17`（© 2020 Microsoft，MIT，见 `protagonist/Rocketbox-LICENSE.md`）；动作采用 [Carnegie Mellon University Graphics Lab Motion Capture Database](https://mocap.cs.cmu.edu/)（`139_02.bvh` Idle / `35_01.bvh` Walk / `35_18.bvh` Run，Bruce Hahne MotionBuilder 兼容 BVH 转换版，取自镜像 [una-dinosauria/cmu-mocap](https://github.com/una-dinosauria/cmu-mocap)）。按 CMU 自定义条款，允许用于研究和商业项目并作为产品内嵌资产分发，禁止直接转售动捕数据（含转换格式）。The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 - [行人](people/SOURCE.md)、[轿车](vehicles/sedan/SOURCE.md) 与 [货车](vehicles/truck/SOURCE.md) 来自 Quaternius，采用 CC0 1.0。
 - [Bus by Poly by Google, via Poly Pizza](vehicles/bus/SOURCE.md)，[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。公交模型经过加长、加高、车身材质和车灯调整。测试目录中的公交及货车参考数据由各自的原始模型提取顶点并记录切分参数，沿用相应许可。
 - `next-prototypes`、`sample-proof`、前端街景与植被使用项目制作的场景模型及 [Poly Haven](https://polyhaven.com/license) 树皮、铺装与建筑材质（CC0 1.0）。街景人物衍生自 [Microsoft Rocketbox](sample-proof/street/ROCKETBOX-LICENSE.md)。

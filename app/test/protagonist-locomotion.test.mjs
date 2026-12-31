@@ -71,3 +71,18 @@ test('idle skips all probes, flat ground never solves and a step correction is r
   placement.restore()
   for (const bone of [hip,knee,foot]) assert.ok(bone.quaternion.equals(new Quaternion()))
 })
+
+test('left-first recordings stay continuous through both blend boundaries', () => {
+  const { player, step } = actor()
+  player.profile.locomotion.support = { Walk:[[0],[.5]], Run:[[0],[.5]] }
+  step(1.5)
+  for (const speed of [...Array(18).fill(3.4), ...Array(18).fill(1.5)]) {
+    const phase = player.phase
+    step(speed)
+    for (const name of ['Walk','Run']) {
+      const action = player.actions[name]
+      const delta = (action.time/action.getClip().duration-phase+1)%1
+      assert.ok(delta > 0 && delta < .05)
+    }
+  }
+})

@@ -102,7 +102,7 @@ docker compose up --build
 
 - **地图与建筑**：[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)、[Overture Maps Foundation](https://docs.overturemaps.org/attribution/)（ODbL 1.0），Shi 等的东亚建筑数据、Wanben Wu 的 CNBH-10 m 和 Zanaga 等的 ESA WorldCover 10 m（CC BY 4.0）。
 - **地形与影像**：Copernicus DEM GLO-30 与裁剪调色后的 Sentinel-2 L2A。Contains modified Copernicus Sentinel data (2025).
-- **人物与材质**：Microsoft Rocketbox（MIT）、Quaternius UAL1 Standard 动作及近景人车、Poly Haven 材质（CC0 1.0）。
+- **人物与材质**：Microsoft Rocketbox（MIT），CMU Graphics Lab Motion Capture Database 主角动作（NSF EIA-0196217，研究与产品内嵌可用、禁止转售原始动捕数据），Quaternius 近景人车与 Poly Haven 材质（CC0 1.0）。
 - **公交与大气**：[Bus by Poly by Google, via Poly Pizza](https://poly.pizza/m/4CPpvEmrMoF)（CC BY 3.0，调整车身尺寸、材质与车灯）。Takram three-atmosphere 大气资源 © 2024 Shota Matsuda（MIT）。
 
 原创代码采用 [MIT 许可](LICENSE)。完整署名、改造说明与第三方许可见 [数据与资产来源](data/SOURCES.md)。
